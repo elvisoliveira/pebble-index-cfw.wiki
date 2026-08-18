@@ -30,29 +30,16 @@ nearly spent. So there is no low-battery warning and voltage is not a usable fue
 gauge — the ring behaves normally right up to the point where it browns out at boot,
 which looks like firmware instability rather than a dying battery.
 
-> **Speculation:** a flat curve at 1.6 V points to silver oxide. The exact chemistry
-> and capacity are unconfirmed.
-
 > **On the SoC identity:** the part carries no readable marking. It is a DA14535 and
 > not the more common DA14531: 62 of the 65 ROM functions the stock firmware calls
 > match the DA14535 symbol table (6 match the DA14531), and the firmware addresses RAM
 > above 48 KB, which only exists on the 535.
 
-## Flash layout
+## Flash
 
-256 KB, divided as follows:
-
-| Offset | Contents |
-|---|---|
-| `0x00000` | **Failsafe** — the recovery image. Never erased |
-| `0x05000` | **Application** — the everyday firmware. This is the slot the CFW occupies |
-| `0x0D000` | Crash log |
-| `0x12000` | Data store |
-| `0x1F000` | Event log, including the boot-attempt counter |
-| `0x20000` | Collections — measurements awaiting sync |
-
-The application and the failsafe occupy separate regions. Replacing the application
-never touches the recovery image — see [How the ring boots](How-the-ring-boots).
+The flash holds two independent programs, the failsafe and the application, plus the
+logs and the data the ring collects. The layout and the image format are in
+[How the ring boots](How-the-ring-boots).
 
 ## Pins
 
@@ -70,10 +57,6 @@ at startup.
 
 The stock firmware powers the flash down when idle (`0xB9`) and wakes it before
 access (`0xAB`, then a 30 µs wait).
-
-> **Speculation:** `P0_3` and `P0_4` are driven as outputs in the same block that sets
-> up the flash, so they most likely gate its power. Untested. The flash part number is
-> also unknown — the ring was never opened far enough to read it.
 
 ## Debug pads (SWD)
 
@@ -103,9 +86,8 @@ Starving the flash is the better of the two: it does not depend on the reset pol
 and it leaves the chip running, which also opens the ROM's serial bootloader as a way
 in.
 
-> **Not yet verified on a ring.** Both behaviours are documented for the silicon and the
-> flash trick works on the development kit, but neither has been confirmed on the ring
-> itself.
+**Neither has been confirmed on a ring yet.** Both are documented for the silicon, and
+the flash trick is what recovery already relies on with the development kit.
 
 **SWCLK** — underside of the flex, near the end pad:
 
@@ -117,4 +99,4 @@ in.
 
 ---
 
-**Next:** [How the ring boots](How-the-ring-boots) · [Flash memory map](Flash-memory-map)
+**Next:** [How the ring boots](How-the-ring-boots)
