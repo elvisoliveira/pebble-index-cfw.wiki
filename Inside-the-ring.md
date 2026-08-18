@@ -84,16 +84,28 @@ soldering to sub-millimetre pads. This project therefore treats SWD as a last re
 every other recovery path is software, over Bluetooth.
 
 Firmware can also switch the debug port off as it starts, so reaching a *running* ring
-is not guaranteed. There is a way around that, and it does not involve glitching: the
-chip's power-on reset is **fixed to `P0_0` before the boot sequence begins**, with
-**active-high polarity**, and on this ring `P0_0` is the flash clock. Hold that line
-high through power-up and the core stays in reset, so firmware never runs and never
-gets the chance to disable anything. Once firmware is up it can move the reset
-elsewhere, and the CFW does exactly that, putting it on the button (hold about 2.5 s).
+is not guaranteed. Two ways around that, neither of which needs glitching:
 
-> **Not yet verified on a ring.** This behaviour is documented for the silicon and the
-> equivalent trick works on the development kit, but the polarity and the physical
-> access have not been confirmed on the ring itself.
+**Starve the flash.** The chip has no internal flash: at power-up the ROM loads the
+image from the SPI flash and runs it. Silence the flash and nothing is loaded, no
+firmware runs, and the debug port is never switched off. Chip select is `P0_9` and is
+active low, so holding it high through power-up is enough. This is how recovery already
+works on the development kit, where the flash is disconnected with DIP switches before
+connecting the debugger.
+
+**Hold the chip in reset.** The power-on reset is fixed to `P0_0` before the boot
+sequence begins, with active-high polarity, and on this ring `P0_0` happens to be the
+flash clock. Holding it high through power-up keeps the core halted. Once firmware is
+running it can move the reset elsewhere, and the CFW does exactly that, putting it on
+the button (hold about 2.5 s).
+
+Starving the flash is the better of the two: it does not depend on the reset polarity,
+and it leaves the chip running, which also opens the ROM's serial bootloader as a way
+in.
+
+> **Not yet verified on a ring.** Both behaviours are documented for the silicon and the
+> flash trick works on the development kit, but neither has been confirmed on the ring
+> itself.
 
 **SWCLK** — underside of the flex, near the end pad:
 
