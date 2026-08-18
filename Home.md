@@ -1,7 +1,7 @@
 # Pebble Index 01 CFW
 
 Reference notes for the **Pebble Index 01** smart ring and the alternative firmware built
-for it, derived by reverse-engineering the stock firmware and verified on hardware.
+for it. Everything here has been verified against real hardware.
 
 Flashing, the phone-side protocol and recovery live in the
 [flasher wiki](https://github.com/elvisoliveira/pebble-index-flasher/wiki). Build

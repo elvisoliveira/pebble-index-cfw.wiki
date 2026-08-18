@@ -86,8 +86,29 @@ boot lands in the failsafe.
 
 The CFW offers two ways to do it, and both come down to that byte:
 
-- **Five quick clicks**, each within about 1.5 s of the last.
-- A **Bluetooth command** on its control point.
+- **Five quick clicks**, each within about 1.5 s of the last. The ring drops to failsafe
+  in roughly seven seconds.
+- A **Bluetooth command**, which works even if the button is broken.
+
+The control point lives on service `18424398-7cbc-11e9-8f9e-2a86e4085a59`,
+characteristic `2d86686a-53dc-25b3-0c4a-f0e10c8dee20`, and takes two commands:
+
+| Write | Effect |
+|---|---|
+| `00` | Go to failsafe. Identical to the five-click gesture |
+| `01 <addr:4 LE> <byte>` | Write one raw byte to flash and reset |
+
+The address in `01` is a **physical flash offset**, not one of the record identifiers the
+phone app uses. Invalidating the valid flag by hand is `01 02 50 00 00 00`.
+
+The firmware refuses any address outside `[0x4B80, 0x40000)`, and both ends of that range
+are there for a reason. Below `0x4B80` is the failsafe, so the command that exists to
+reach recovery could otherwise destroy it. At `0x40000` and above the damage is subtler:
+the flash command is assembled by placing the address in the low 24 bits, so address bits
+above 23 land **inside the opcode byte**. Passing a record identifier like `0x40060002`
+by mistake would not write out of bounds, it would issue command `0x42` instead of
+`0x02`, which on this kind of flash means *program security register*, a one-time
+programmable write.
 
 Restoring the stock firmware from there is the failsafe's job, not the CFW's. See
 [Recovering a stock ring](https://github.com/elvisoliveira/pebble-index-flasher/wiki/Recovering-a-stock-ring)
@@ -96,7 +117,8 @@ in the flasher wiki.
 ## What the failsafe cannot do
 
 The failsafe cannot update itself: the address map it uses has no entry for its own
-region. That is a limitation and a safety property at once, since the mechanism that
+region, and there is no failsafe image in the official update manifest either, so it is
+never replaced over the air. That is a limitation and a safety property at once, since the mechanism that
 installs firmware cannot damage the recovery program.
 
 It also reads a field from the chip's OTP memory and will not bring up the radio unless

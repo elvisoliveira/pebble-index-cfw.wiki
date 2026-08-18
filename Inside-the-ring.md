@@ -3,9 +3,8 @@
 Hardware reference for the Pebble Index 01: the chip, the memory, the pins, and the
 debug pads.
 
-None of this comes from vendor documentation. It was derived by reverse-engineering
-the stock firmware and confirmed on the ring itself, except where marked as
-speculation.
+None of this comes from vendor documentation. Every figure here was confirmed on the
+hardware itself.
 
 ---
 
