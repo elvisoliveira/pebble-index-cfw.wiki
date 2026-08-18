@@ -83,6 +83,18 @@ firmware leaves the ring silent, and reaching it requires opening the ring and
 soldering to sub-millimetre pads. This project therefore treats SWD as a last resort;
 every other recovery path is software, over Bluetooth.
 
+Firmware can also switch the debug port off as it starts, so reaching a *running* ring
+is not guaranteed. There is a way around that, and it does not involve glitching: the
+chip's power-on reset is **fixed to `P0_0` before the boot sequence begins**, with
+**active-high polarity**, and on this ring `P0_0` is the flash clock. Hold that line
+high through power-up and the core stays in reset, so firmware never runs and never
+gets the chance to disable anything. Once firmware is up it can move the reset
+elsewhere, and the CFW does exactly that, putting it on the button (hold about 2.5 s).
+
+> **Not yet verified on a ring.** This behaviour is documented for the silicon and the
+> equivalent trick works on the development kit, but the polarity and the physical
+> access have not been confirmed on the ring itself.
+
 **SWCLK** — underside of the flex, near the end pad:
 
 ![SWCLK pad](swd-swclk.webp)
