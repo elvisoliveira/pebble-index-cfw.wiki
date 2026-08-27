@@ -30,9 +30,9 @@ gauge — the ring behaves normally right up to the point where it browns out at
 which looks like firmware instability rather than a dying battery.
 
 > **On the SoC identity:** the part carries no readable marking. It is a DA14535 and
-> not the more common DA14531: 62 of the 65 ROM functions the stock firmware calls
-> match the DA14535 symbol table (6 match the DA14531), and the firmware addresses RAM
-> above 48 KB, which only exists on the 535.
+> not the more common DA14531: about 95% of the ROM functions the stock firmware calls
+> resolve to DA14535 symbol addresses rather than DA14531 ones, and the firmware
+> addresses RAM above 48 KB, which only exists on the 535.
 
 ## Flash
 

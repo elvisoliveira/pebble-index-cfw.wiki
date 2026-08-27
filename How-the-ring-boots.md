@@ -57,7 +57,7 @@ timestamp.
 
 **Size limit:** the boot code rejects a body of `0x8000` bytes or more, and the 64-byte
 header comes out of the same budget, so the ceiling for the body is `0x7FC0` (32,704
-bytes). The stock application uses about 29 KB of it, the CFW about 19 KB.
+bytes). The stock application uses about 29 KB of it, the CFW about 16 KB.
 
 ## The boot-attempt counter
 
@@ -91,26 +91,18 @@ The CFW offers two ways to do it, and both come down to that byte:
 - A **Bluetooth command**, which works even if the button is broken.
 
 The control point lives on service `18424398-7cbc-11e9-8f9e-2a86e4085a59`,
-characteristic `2d86686a-53dc-25b3-0c4a-f0e10c8dee20`, and takes two commands:
+characteristic `2d86686a-53dc-25b3-0c4a-f0e10c8dee20`, and takes one command:
 
 | Write | Effect |
 |---|---|
 | `00` | Go to failsafe. Identical to the five-click gesture |
-| `01 <addr:4 LE> <byte>` | Write one raw byte to flash and reset |
 
-The address in `01` is a **physical flash offset**, not one of the record identifiers the
-phone app uses. Invalidating the valid flag by hand is `01 02 50 00 00 00`.
+That is the whole surface: the control point can drop the ring to failsafe and nothing
+else. It cannot write flash directly, so there is no way to use it to reach — or damage —
+any region on its own.
 
-The firmware refuses any address outside `[0x4B80, 0x40000)`, and both ends of that range
-are there for a reason. Below `0x4B80` is the failsafe, so the command that exists to
-reach recovery could otherwise destroy it. At `0x40000` and above the damage is subtler:
-the flash command is assembled by placing the address in the low 24 bits, so address bits
-above 23 land **inside the opcode byte**. Passing a record identifier like `0x40060002`
-by mistake would not write out of bounds, it would issue command `0x42` instead of
-`0x02`, which on this kind of flash means *program security register*, a one-time
-programmable write.
-
-Restoring the stock firmware from there is the failsafe's job, not the CFW's. See
+Restoring the stock firmware once the ring is in failsafe is the failsafe's job, not the
+CFW's. See
 [Recovering a stock ring](https://github.com/elvisoliveira/pebble-index-flasher/wiki/Recovering-a-stock-ring)
 in the flasher wiki.
 
