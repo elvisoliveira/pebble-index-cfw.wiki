@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="780" viewBox="0 0 860 780" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="860" height="780" rx="10" fill="#ffffff"/>
+
+  <!-- J3 header -->
+  <text x="40" y="70" font-size="15" font-weight="bold" fill="#222">J3 (MikroBUS)</text>
+  <rect x="40" y="82" width="210" height="288" rx="4" fill="#f6f6f6" stroke="#444"/>
+  <g fill="#9a9a9a">
+    <text x="56" y="104">AN</text><text x="120" y="104">P0_1</text><text x="236" y="104" text-anchor="end">1</text>
+    <text x="56" y="140">RST</text><text x="236" y="140" text-anchor="end">2</text>
+    <text x="56" y="212">SCK</text><text x="120" y="212">P0_4</text><text x="236" y="212" text-anchor="end">4</text>
+    <text x="56" y="248">MISO</text><text x="120" y="248">P0_3</text><text x="236" y="248" text-anchor="end">5</text>
+    <text x="56" y="284">MOSI</text><text x="120" y="284">P0_0</text><text x="236" y="284" text-anchor="end">6</text>
+  </g>
+  <g fill="#222" font-weight="bold">
+    <text x="56" y="176">CS</text><text x="120" y="176">P0_7</text><text x="236" y="176" text-anchor="end">3</text>
+    <text x="56" y="320">+3.3V</text><text x="236" y="320" text-anchor="end">7</text>
+    <text x="56" y="356">GND</text><text x="236" y="356" text-anchor="end">8</text>
+  </g>
+
+  <!-- J4 header -->
+  <text x="40" y="410" font-size="15" font-weight="bold" fill="#222">J4 (MikroBUS)</text>
+  <rect x="40" y="422" width="210" height="288" rx="4" fill="#f6f6f6" stroke="#444"/>
+  <g fill="#9a9a9a">
+    <text x="56" y="552">TX</text><text x="120" y="552">P0_5</text><text x="236" y="552" text-anchor="end">4</text>
+    <text x="56" y="588">SCL</text><text x="120" y="588">P0_2</text><text x="236" y="588" text-anchor="end">5</text>
+    <text x="56" y="660">+5V</text><text x="236" y="660" text-anchor="end">7</text>
+  </g>
+  <g fill="#222" font-weight="bold">
+    <text x="56" y="444">PWM</text><text x="120" y="444">P0_9</text><text x="236" y="444" text-anchor="end">1</text>
+    <text x="56" y="480">INT</text><text x="120" y="480">P0_11</text><text x="236" y="480" text-anchor="end">2</text>
+    <text x="56" y="516">RX</text><text x="120" y="516">P0_6</text><text x="236" y="516" text-anchor="end">3</text>
+    <text x="56" y="624">SDA</text><text x="120" y="624">P0_8</text><text x="236" y="624" text-anchor="end">6</text>
+    <text x="56" y="696">GND</text><text x="236" y="696" text-anchor="end">8</text>
+  </g>
+
+  <!-- MAX9814 module -->
+  <rect x="600" y="140" width="180" height="200" rx="6" fill="#f3ecf8" stroke="#7b3fa0" stroke-width="1.5"/>
+  <text x="690" y="208" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">MAX9814</text>
+  <text x="690" y="226" text-anchor="middle" font-size="12" fill="#444">microphone amplifier</text>
+  <text x="690" y="290" text-anchor="middle" font-size="11" fill="#666">Gain, A/R: not connected</text>
+  <text x="610" y="176" fill="#222">Out</text>
+  <text x="610" y="320" fill="#222">Vdd</text>
+  <text x="770" y="248" text-anchor="end" fill="#222">GND</text>
+
+  <!-- KY-016 module -->
+  <rect x="600" y="410" width="180" height="240" rx="6" fill="#f4f4f4" stroke="#444" stroke-width="1.5"/>
+  <text x="690" y="566" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">KY-016</text>
+  <text x="690" y="584" text-anchor="middle" font-size="12" fill="#444">RGB LED, common cathode</text>
+  <text x="610" y="444" fill="#222">R</text>
+  <text x="610" y="516" fill="#222">B</text>
+  <text x="610" y="624" fill="#222">G</text>
+  <text x="770" y="534" text-anchor="end" fill="#222">−</text>
+
+  <!-- wires -->
+  <g fill="none" stroke-width="2.5" stroke-linejoin="round">
+    <!-- microphone -->
+    <path d="M250,172 H600" stroke="#7b3fa0"/>
+    <path d="M250,316 H600" stroke="#d9822b"/>
+    <!-- LED: red through 220 ohm -->
+    <path d="M250,440 H420 l5,-8 l10,16 l10,-16 l10,16 l10,-16 l10,16 l5,-8 H600" stroke="#d32f2f"/>
+    <path d="M250,512 H600" stroke="#1e63c8"/>
+    <path d="M250,620 H600" stroke="#2e8b3e"/>
+    <!-- button on INT -->
+    <path d="M250,476 H327" stroke="#8a6d00"/>
+    <path d="M373,476 H390 V488" stroke="#222"/>
+    <!-- grounds -->
+    <path d="M250,352 H270 V364" stroke="#222"/>
+    <path d="M250,692 H270 V704" stroke="#222"/>
+    <path d="M780,244 H810 V256" stroke="#222"/>
+    <path d="M780,530 H810 V542" stroke="#222"/>
+  </g>
+
+  <!-- switch -->
+  <circle cx="330" cy="476" r="3.5" fill="#fff" stroke="#222" stroke-width="2"/>
+  <circle cx="370" cy="476" r="3.5" fill="#fff" stroke="#222" stroke-width="2"/>
+  <path d="M332,474 L366,460" stroke="#222" stroke-width="2.5"/>
+  <text x="300" y="458" text-anchor="middle" font-size="11" fill="#444">push button (optional)</text>
+
+  <!-- resistor label -->
+  <text x="450" y="424" text-anchor="middle" font-size="12" font-weight="bold" fill="#d32f2f">220 Ω</text>
+
+  <!-- ground symbols -->
+  <g stroke="#222" stroke-width="2.5">
+    <path d="M260,364 H280 M264,369 H276 M268,374 H272"/>
+    <path d="M260,704 H280 M264,709 H276 M268,714 H272"/>
+    <path d="M800,256 H820 M804,261 H816 M808,266 H812"/>
+    <path d="M800,542 H820 M804,547 H816 M808,552 H812"/>
+    <path d="M380,488 H400 M384,493 H396 M388,498 H392"/>
+  </g>
+
+  <!-- caption -->
+  <text x="40" y="748" font-size="12" fill="#444">All ground symbols are the same ground. On the bench, J4 pin 8 feeds the breadboard's ground rail</text>
+  <text x="40" y="766" font-size="12" fill="#444">(MAX9814 GND and KY-016 −); the push button returns to J3 pin 8. Build with -DKIT_DEFS=TARGET_KIT.</text>
+</svg>
