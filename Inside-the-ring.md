@@ -18,7 +18,8 @@ flash chip holds the firmware.
 | **SoC** | Renesas **DA14535** — Cortex-M0+ and Bluetooth LE radio, FCGQFN24 package |
 | **RAM** | 64 KB (two 32 KB blocks), on-chip |
 | **Flash** | 256 KB, external, over SPI |
-| **Input** | One button |
+| **Input** | One button, one analogue microphone (no automatic gain control) |
+| **Output** | One RGB LED, common cathode, lit by a HIGH on each channel |
 | **Power** | Non-rechargeable 1.6 V cell |
 
 There is no screen, no reset button, and no way to power the ring off. It is sealed;
@@ -49,6 +50,10 @@ logs and the data the ring collects. The layout and the image format are in
 | Flash CLK | `P0_0` |
 | Flash DO | `P0_6` |
 | Flash DI | `P0_11` |
+| Flash power | `P0_4` |
+| Microphone in (ADC) | `P0_7` |
+| Microphone power | `P0_3` |
+| LED red / green / blue | `P0_10` / `P0_8` / `P0_2` |
 
 The button is active low: the line rests high and is pulled to ground when pressed.
 The internal pull-up must be re-applied on every wake from low-power mode, not only

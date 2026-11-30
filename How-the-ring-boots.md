@@ -5,7 +5,15 @@ The ring holds two independent programs in flash: the **failsafe** at `0x00000` 
 application is fit to run.
 
 This is what makes alternative firmware possible. The CFW replaces the application; the
-failsafe stays untouched and remains the way back.
+failsafe stays untouched and remains the way back. Think of a PC with a proprietary BIOS
+running Linux: the failsafe is the BIOS, it belongs to the manufacturer, and this project
+never touches it. Once the CFW is installed, nothing from the factory application runs
+any more.
+
+The CFW is installed the same way official updates are: pushed over Bluetooth through the
+ring's normal update flow, landing in the application slot (see
+[How firmware gets onto the ring](https://github.com/elvisoliveira/pebble-index-flasher/wiki/How-firmware-gets-onto-the-ring)
+in the flasher wiki).
 
 ---
 
@@ -91,20 +99,51 @@ The CFW offers two ways to do it, and both come down to that byte:
 - A **Bluetooth command**, which works even if the button is broken.
 
 The control point lives on service `18424398-7cbc-11e9-8f9e-2a86e4085a59`,
-characteristic `2d86686a-53dc-25b3-0c4a-f0e10c8dee20`, and takes one command:
+characteristic `2d86686a-53dc-25b3-0c4a-f0e10c8dee20`:
 
 | Write | Effect |
 |---|---|
 | `00` | Go to failsafe. Identical to the five-click gesture |
+| `01` … | Send the last recording to the phone |
 
-That is the whole surface: the control point can drop the ring to failsafe and nothing
-else. It cannot write flash directly, so there is no way to use it to reach — or damage —
-any region on its own.
+That is the whole surface: the control point can drop the ring to failsafe and hand out
+the last recording, and nothing else. It cannot write flash directly, so there is no way
+to use it to reach — or damage — any region on its own.
 
 Restoring the stock firmware once the ring is in failsafe is the failsafe's job, not the
 CFW's. See
 [Recovering a stock ring](https://github.com/elvisoliveira/pebble-index-flasher/wiki/Recovering-a-stock-ring)
 in the flasher wiki.
+
+## No Bluetooth security
+
+There is none, and for now that is deliberate. The CFW does not pair or bond (Bluetooth
+security is compiled out), and the control point accepts writes from any phone in range.
+Two things follow:
+
+- Anyone in range can pull the last recording off the ring, the same way the companion
+  app does. Treat a clip as public until it has been fetched and released.
+- Anyone in range can send `00` and drop the ring into failsafe. That is recoverable,
+  but it is a remote reset with no confirmation.
+
+Both were acceptable for a click counter; they matter now that the ring records audio.
+Bonding or a simple unlock token would close them; neither is implemented yet.
+
+## Can it brick?
+
+Very unlikely, but yes. While the CFW runs, every line of code on the ring comes from this
+project, and the failsafe catches most failures on its own:
+
+- Crashes, hangs and watchdog resets land in the failsafe instead of freezing the ring.
+- Firmware that never reports back healthy gets [four boots](#the-boot-attempt-counter)
+  and is then locked out.
+- The five-click gesture and the `00` command are manual ways back.
+
+To actually brick the ring, an image would have to boot well enough to get past all of
+that and then lose both the button and Bluetooth. If that ever happens, the last resort is
+the debug port, which means opening the ring — see
+[Debug pads](Inside-the-ring#debug-pads-swd). That is why this project says
+"recoverable", not "unbrickable".
 
 ## What the failsafe cannot do
 
